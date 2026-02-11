@@ -254,12 +254,8 @@ class LazyApp:
                 return
             
             self.root.after(0, lambda: self.display_response(plan_area, "Analyzing patterns and building your day..."))
-            
-            # Формируем запрос: передаем логи лени и просим составить расписание
             current_t = datetime.now().strftime("%H:%M")
             prompt = f"It is currently {current_t}. User's lazy spikes recorded at: {log_times}. Generate a full military-style daily routine to fix this."
-            
-            # Вызываем ИИ с флагом is_plan=True
             res = get_ai_response(prompt, is_plan=True)
             
             self.root.after(0, lambda: self.display_response(plan_area, res))
@@ -270,4 +266,5 @@ class LazyApp:
         area.config(state=tk.NORMAL); area.delete("1.0", tk.END); area.insert(tk.END, text); area.config(state=tk.DISABLED)
 
 if __name__ == "__main__":
+
     root = tk.Tk(); app = LazyApp(root); root.mainloop()
